@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 340px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    color: #2a1392;
+  }
+
+  p {
+    color: #000000;
+  }
+
+  button {
+    margin: 10px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .yes {
+    background: #ff4d6d;
+    color: white;
+    position: relative;
+  }
+
+  .yes:hover::after {
+    content: "I knew it u say";
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9em;
+    color: #c00c2d;
+    font-weight: bold;
+  }
+
+  .yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff4d6d;
+  }
+
+  .no {
+    background: #ffd6e0;
+    color: #ff4d6d;
+  }
+
+  .no:hover {
+    transform: translateX(20px);
+  }
+
+  .love-content {
+    display: none;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="music">
+  <source src="Palagi - TJ Monterde (Lyric Video)  @YourMoodLyrics.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div id="question">
+    <h2>💖  𝓜𝓨 𝓕𝓘𝓐𝓝𝓒𝓔 💖</h2>
+    <p>Will you be my Valentine? 🌹</p>
+    <button class="yes" onclick="sayYes()">Yes 💘</button>
+    <button class="no" onclick="sayNo()">No 🙈</button>
+  </div>
+
+  <div id="love" class="love-content">
+    <h2>💞 Happy Valentine’s Day 💞</h2>
+    <p>THANKYOU FOR ACCEPTING ME IN UR LIFE</p>
+    <img src="my baby.png" alt="Our Love" onclick="playMusic()">
+  </div>
+</div>
+
+<script>
+  let noClickCount = 0;
+
+  function sayYes() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("love").style.display = "block";
+  }
+
+  function sayNo() {
+    noClickCount++;
+    if (noClickCount === 1) {
+      alert("Are u sure?😢");
+    } else if (noClickCount === 2) {
+      alert("Sorry, but I can't 😭");
+    } else {
+      alert("If you say no. I will be really sad 😭 )");
+    }
+  }
+
+  function playMusic() {
+    const music = document.getElementById("music");
+    music.play();
+    alert("🎶 Music is playing! Enjoy our song 💖");
+  }
+</script>
+
+</body>
+</html>
